@@ -191,6 +191,20 @@
   for (const type of ["keydown", "keypress", "keyup", "click", "dblclick", "auxclick", "contextmenu", "mousedown", "mouseup", "pointerdown", "pointerup", "touchstart", "touchmove", "touchend"]) host.addEventListener(type, (e) => e.stopPropagation(), { passive: true });
   host.addEventListener("wheel", (e) => { e.stopPropagation(); e.preventDefault(); }, { passive: false });
 
+  // Banner e finestre modali del sito si riprendono il cursore quando esce da loro:
+  // con un banner dei cookie aperto non si potrebbe scrivere nella ricerca. Il sito
+  // non viene quindi avvisato quando il cursore entra in Web Node.
+  for (const type of ["focus", "focusin", "blur", "focusout"]) {
+    window.addEventListener(type, (e) => {
+      if (!(e.target instanceof Element)) return;
+      const inside = e.target === host, arriving = e.relatedTarget === host && !!e.target.closest?.("dialog,[role=dialog],[role=alertdialog],[aria-modal=true],[class*=modal i],[class*=cookie i],[class*=consent i]");
+      if (!inside && !arriving) return;
+      e.stopImmediatePropagation();
+      if (type === "focusin") engine?.focus(e.composedPath()[0]);
+      if (type === "focusout" && inside) engine?.blur();
+    }, { capture: true, signal });
+  }
+
   const resize = new ResizeObserver(() => {
     if (closed || mode !== "floating" || drag) return;
     const b = shell.getBoundingClientRect();

@@ -304,19 +304,28 @@
     /* Inserisce ciò che una pagina racconta della struttura del sito.
        fromId: nodo da cui si è arrivati, usato se la pagina non dice dov'è. */
     addPage(page, { fromId = null, visited = false } = {}) {
-      const isHome = this.find(page.url) === this.home;
+      const at = parse(page.url);
+      let node = this.find(page.url);
+      if (!node && page.canonical) {
+        const c = this.find(page.canonical);
+        if (c && (c !== this.home || !at.path)) node = c;
+      }
+      // Stessa pagina con parametri in più («lavoro?da=home»).
+      if (!node && at.query && at.path) {
+        const same = this.nodes.get(this.paths.get(at.path));
+        if (same?.url) node = same;
+      }
+      if (node && node !== this.home) this.keys.set(at.key, node.id);
+      const isHome = node === this.home;
       if (isHome) this.addMenus(page.menus);
       else if (!this.hasPrimary && page.menus.length) this.addMenu(SiteMap.unwrap(page.menus[0]), this.home, RANK.primary);
       const parent = isHome ? null : this.addCrumbs(page);
-      let node = isHome ? this.home : this.find(page.url);
-      if (!node && page.canonical) {
-        const c = this.find(page.canonical);
-        if (c && c !== this.home) { node = c; this.keys.set(parse(page.url).key, c.id); }
-      }
-      const route = !!parse(page.url).hash;
+      // Il percorso o il menu appena letti possono averla aggiunta.
+      node ??= this.find(page.url);
+      const route = !!at.hash;
       const name = route ? "" : page.h1 && page.h1.length <= 90 ? page.h1 : page.title.split(/\s+[|–—-]\s+/)[0];
       if (!node) {
-        const p = parse(page.url), near = this.above(p);
+        const near = this.above(at);
         const from = fromId && this.nodes.get(fromId);
         // Senza nessun indizio resta fra le «Altre pagine» finché una pagina non la richiama.
         const spot = parent || near || (from && !from.outer && from !== this.home ? from : this.hasPrimary ? this.group("Altre pagine") : this.home);

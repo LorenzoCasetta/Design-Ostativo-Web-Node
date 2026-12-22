@@ -375,8 +375,6 @@
     on(svg, "pointerleave", () => point(null));
     on(svg, "click", (e) => activate(e.target._n, e.metaKey || e.ctrlKey));
     on(svg, "auxclick", (e) => { if (e.button === 1) activate(e.target._n, true); });
-    on(svg, "focusin", (e) => { const n = e.target._n; if (!n || !e.target.matches(":focus-visible")) return; over = n; style(); say(); if (mode === "branch" && n.more !== true) visit(n); });
-    on(svg, "focusout", () => point(null));
     on(svg, "keydown", (e) => {
       const n = e.target._n;
       if (!n) return;
@@ -501,6 +499,9 @@
         redraw();
       },
       progress(text) { $("vscan").textContent = text; },
+      // Un nodo raggiunto da tastiera si comporta come un nodo indicato.
+      focus(el) { const n = el?._n; if (!n || !el.matches(":focus-visible")) return; over = n; style(); say(); if (mode === "branch" && n.more !== true) visit(n); },
+      blur() { point(null); },
       stop() { alive = false; off.abort(); clearTimeout(intent); clearTimeout(reading); }
     };
   }

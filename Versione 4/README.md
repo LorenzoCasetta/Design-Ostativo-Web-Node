@@ -1,6 +1,6 @@
 # Web Node 4
 
-Un navigatore per orientarsi nei siti web. Estensione per browser Chromium, versione 4.2.1.
+Un navigatore per orientarsi nei siti web. Estensione per browser Chromium, versione 4.2.2.
 
 Web Node disegna come mappa a nodi la struttura di un sito: al centro la home, attorno le sezioni, dentro ogni sezione le sue pagine. La mappa resta la stessa mentre si naviga e segna sempre il punto in cui ci si trova.
 
@@ -33,7 +33,7 @@ Dal [Chrome Web Store](https://chromewebstore.google.com/detail/ahpmeicancomhnll
 
 In alternativa, installazione manuale:
 
-1. Scaricare ed estrarre [Web_Node_4.2.1.zip](https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node/raw/main/Versione%204/Web_Node_4.2.1.zip).
+1. Scaricare ed estrarre [Web_Node_4.2.2.zip](https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node/raw/main/Versione%204/Web_Node_4.2.2.zip).
 2. Aprire la gestione estensioni del browser e attivare la modalità sviluppatore.
 3. Scegliere «Carica estensione non pacchettizzata» e selezionare la cartella che contiene `manifest.json`.
 4. Aprire una pagina web e premere l’icona Web Node.
@@ -71,7 +71,7 @@ L’estensione usa i permessi `activeTab`, `scripting` e `storage`. La mappa è 
 - Sui siti che costruiscono le pagine con JavaScript la mappa parte dalla pagina aperta e dalla sitemap, e cresce navigando.
 - I siti senza menu, briciole e sitemap danno una mappa povera.
 
-Novità e verifiche della versione 4.2.1 sono nel [changelog](CHANGELOG.md).
+Novità e verifiche della versione 4.2.2 sono nel [changelog](CHANGELOG.md).
 
 ## Ricerca
 

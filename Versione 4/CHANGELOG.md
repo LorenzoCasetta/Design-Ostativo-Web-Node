@@ -1,6 +1,6 @@
 # Changelog di Web Node 4
 
-## 4.2.1 (22 dicembre 2026)
+## 4.2.2 (22 dicembre 2026)
 
 La mappa rappresenta il sito e non più i soli collegamenti della pagina aperta. Grafica e permessi sono invariati.
 
@@ -28,13 +28,14 @@ La mappa rappresenta il sito e non più i soli collegamenti della pagina aperta.
 
 - La pagina veniva riletta per intero ogni secondo. Ora solo quando cambia.
 - Sui siti che disegnano un proprio cursore, la freccia spariva sopra la finestra.
+- Con un banner dei cookie o una finestra modale aperta non si poteva scrivere nella ricerca.
 - Le scorciatoie da tastiera del sito scattavano mentre si scriveva nella ricerca; clic e rotella sulla mappa arrivavano alla pagina sotto.
 - La velocità delle animazioni dipendeva dalla frequenza dello schermo.
 
 ### Verifiche
 
 - Estensione caricata in Chrome 159 con i permessi pubblicati, avviata dall’icona, su sei siti di prova: portale pubblico con menu a più livelli, sito WordPress con indirizzi piatti, pagina unica con ancore, sito a documento unico con cursore proprio, applicazione a pagina singola, vecchio sito con indirizzi a parametri e codifica ISO-8859-1.
-- Lettura e costruzione della mappa su inps.it: 1519 pagine in 11 sezioni.
+- Mappa, rami, ricerca e schema completo su inps.it: 1506 pagine in 11 sezioni.
 - Uso casuale continuato, navigazione avanti e indietro, chiusura e riapertura, divisione della pagina, finestra piccola.
 
 ## 4.1.5 (10 novembre 2026)

@@ -7,7 +7,7 @@ authors:
   - family-names: Casetta
     given-names: Lorenzo
     affiliation: "Università Iuav di Venezia"
-version: "4.2.1"
+version: "4.2.2"
 date-released: "2026-12-22"
 repository-code: "https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node"
 url: "https://lorenzocasetta.github.io/Design-Ostativo-Web-Node/"
