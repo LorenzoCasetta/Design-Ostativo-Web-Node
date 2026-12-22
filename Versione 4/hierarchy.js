@@ -392,7 +392,8 @@
     search(query, limit = 9) {
       const q = words(query).filter((w, i, a) => a.length === 1 || !STOP.has(w));
       if (!q.length) return { ids: [], total: 0 };
-      const stem = q.map((w) => (w.length > 4 ? w.replace(/[aeiou]$/, "") : w));
+      const root = (w) => (w.length > 4 ? w.replace(/[aeiou]$/, "") : w);
+      const stem = q.map(root);
       const whole = strip(query).trim(), found = [];
       for (const n of this.nodes.values()) {
         if (!n.url || n === this.home) continue;
@@ -408,7 +409,9 @@
           }
         }
         if (!all || !own) continue;
-        if (label === whole) score += 60; else if (label.startsWith(whole)) score += 25; else if (label.includes(whole)) score += 10;
+        // «domanda pensione» indica prima di tutto «Domanda di pensione».
+        const core = ws.filter((w) => !STOP.has(w)).map(root);
+        if (label === whole) score += 60; else if (core.join(" ") === stem.join(" ")) score += 50; else if (label.startsWith(whole)) score += 25; else if (label.includes(whole)) score += 10;
         score += Math.min(n.rank, 6) - ws.length * 0.3 - (n.outer ? 3 : 0);
         found.push([score, n.id]);
       }
