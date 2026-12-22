@@ -1,5 +1,42 @@
 # Changelog di Web Node 4
 
+## 4.2.1 (22 dicembre 2026)
+
+La mappa rappresenta il sito e non più i soli collegamenti della pagina aperta. Grafica e permessi sono invariati.
+
+### Nuovo
+
+- **Struttura del sito.** La gerarchia viene da menu, briciole di pane, indirizzi, contenuti e sitemap, con i nomi usati dal sito. Prima era ricavata solo dagli indirizzi.
+- **Una mappa sola.** Cambiando pagina la mappa resta la stessa. Prima veniva ricostruita ogni volta, con la pagina aperta al centro.
+- **Sei qui.** La pagina aperta è segnata sulla mappa, con il percorso dalla home scritto in basso.
+- **Rami a richiesta.** Sostando su un nodo si apre il suo ramo; se la pagina non è ancora stata letta, viene letta in quel momento.
+- **Ricerca su tutte le pagine.** Trova anche le pagine non disegnate, più parole insieme, singolari e plurali. Invio apre il risultato.
+- **Uso da tastiera** di mappa e ricerca.
+- **Siti a documento unico.** Gli indirizzi come `#progetti/nome` sono riconosciuti come pagine.
+
+### Modificato
+
+- Anche il nome di un nodo è cliccabile, non solo il cerchio, e l’area attiva è più grande.
+- Un ramo si apre dopo una breve sosta: attraversare la mappa non la fa cambiare.
+- L’inquadratura tiene fermo il nodo indicato. Se la mappa è più grande della finestra, il puntatore la scorre fino ai bordi.
+- Le sezioni lunghe mostrano 12 pagine per volta, con «+N» per le successive. Prima le pagine oltre la quattordicesima andavano perse.
+- Nello schema completo i nomi delle sezioni restano leggibili a ogni scala.
+- Testi secondari più chiari, per un contrasto sufficiente.
+- `ui-bundle.js` è diventato `ui.js`, leggibile; la lettura del sito è in `scanner.js`.
+
+### Corretto
+
+- La pagina veniva riletta per intero ogni secondo. Ora solo quando cambia.
+- Sui siti che disegnano un proprio cursore, la freccia spariva sopra la finestra.
+- Le scorciatoie da tastiera del sito scattavano mentre si scriveva nella ricerca; clic e rotella sulla mappa arrivavano alla pagina sotto.
+- La velocità delle animazioni dipendeva dalla frequenza dello schermo.
+
+### Verifiche
+
+- Estensione caricata in Chrome 159 con i permessi pubblicati, avviata dall’icona, su sei siti di prova: portale pubblico con menu a più livelli, sito WordPress con indirizzi piatti, pagina unica con ancore, sito a documento unico con cursore proprio, applicazione a pagina singola, vecchio sito con indirizzi a parametri e codifica ISO-8859-1.
+- Lettura e costruzione della mappa su inps.it: 1519 pagine in 11 sezioni.
+- Uso casuale continuato, navigazione avanti e indietro, chiusura e riapertura, divisione della pagina, finestra piccola.
+
 ## 4.1.5 (10 novembre 2026)
 
 Revisione del codice dell’estensione. Grafica, permessi e comandi sono invariati.

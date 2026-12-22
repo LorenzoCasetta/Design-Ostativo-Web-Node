@@ -1,8 +1,21 @@
 # Web Node 4
 
-Un navigatore per orientarsi nei siti web. Estensione per browser Chromium, versione 4.1.5.
+Un navigatore per orientarsi nei siti web. Estensione per browser Chromium, versione 4.2.1.
 
-Web Node disegna come mappa a nodi i collegamenti rilevati nella pagina corrente. Non è una scansione completa del sito.
+Web Node disegna come mappa a nodi la struttura di un sito: al centro la home, attorno le sezioni, dentro ogni sezione le sue pagine. La mappa resta la stessa mentre si naviga e segna sempre il punto in cui ci si trova.
+
+## Come nasce la mappa
+
+Ogni pagina compare una volta sola. Il suo posto lo decide la fonte più affidabile fra quelle che il sito offre:
+
+1. il menu principale, con i suoi livelli e i suoi nomi;
+2. gli altri menu, compresi quelli nascosti nelle versioni per telefono;
+3. le briciole di pane;
+4. il percorso dell’indirizzo;
+5. i collegamenti nel contenuto della pagina;
+6. la sitemap dichiarata dal sito.
+
+La prima mappa nasce dalla pagina aperta. Poi Web Node legge la sitemap, la home e fino a 40 pagine di sezione; le altre vengono lette quando si sosta sul loro nodo. Le pagine che nessuna sezione richiama restano in «Altre pagine», quelle collegate solo dal piè di pagina in «A fondo pagina».
 
 ## Cosa cambia rispetto alla versione 3
 
@@ -20,7 +33,7 @@ Dal [Chrome Web Store](https://chromewebstore.google.com/detail/ahpmeicancomhnll
 
 In alternativa, installazione manuale:
 
-1. Scaricare ed estrarre [Web_Node_4.1.5.zip](https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node/raw/main/Versione%204/Web_Node_4.1.5.zip).
+1. Scaricare ed estrarre [Web_Node_4.2.1.zip](https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node/raw/main/Versione%204/Web_Node_4.2.1.zip).
 2. Aprire la gestione estensioni del browser e attivare la modalità sviluppatore.
 3. Scegliere «Carica estensione non pacchettizzata» e selezionare la cartella che contiene `manifest.json`.
 4. Aprire una pagina web e premere l’icona Web Node.
@@ -33,12 +46,17 @@ Se è già installata una copia caricata a mano, rimuoverla prima di installare 
 - Triangolo: espande o richiude la mappa completa.
 - Quadrato: alterna finestra ridotta e divisione della pagina; la freccia scambia il lato.
 - + e −: zoom; il puntatore guida lo spostamento della mappa.
-- Un clic su un nodo con destinazione apre la pagina.
+- Posarsi su un nodo apre il suo ramo; un clic apre la pagina. Con Cmd o Ctrl si apre in una nuova scheda.
+- Il nodo rosso con il bordo bianco è la pagina aperta. La riga in basso ne scrive il percorso; un clic sulla riga vi riporta la mappa.
+- I nodi tratteggiati sono gruppi senza una pagina propria.
+- «+N» mostra le pagine successive di una sezione.
+- La ricerca copre tutte le pagine della mappa: frecce per scegliere, Invio per aprire, Esc per annullare.
+- Da tastiera: freccia giù dal campo di ricerca entra nella mappa; le frecce passano fra genitore, figli e nodi vicini.
 - La finestra ridotta si sposta dalla barra superiore e si ridimensiona dall’angolo.
 
 ## Privacy
 
-L’estensione usa i permessi `activeTab`, `scripting` e `storage`. I collegamenti della pagina sono elaborati nel browser e non vengono salvati; resta in memoria solo lo stato della finestra (posizione, dimensione e modalità) fino alla chiusura della scheda. Nessun dato viene inviato allo sviluppatore o a servizi di analisi. Dettagli nell’[informativa sulla privacy](https://lorenzocasetta.github.io/Design-Ostativo-Web-Node/privacy.html).
+L’estensione usa i permessi `activeTab`, `scripting` e `storage`. La mappa è costruita nel browser. Le pagine lette per completarla sono richieste al solo sito visitato, senza cookie e rispettando il suo `robots.txt`. Mappa e stato della finestra restano in memoria fino alla chiusura di Web Node o della scheda. Nessun dato viene inviato allo sviluppatore o a servizi di analisi. Dettagli nell’[informativa sulla privacy](https://lorenzocasetta.github.io/Design-Ostativo-Web-Node/privacy.html).
 
 ## Compatibilità e limiti noti
 
@@ -48,9 +66,12 @@ L’estensione usa i permessi `activeTab`, `scripting` e `storage`. I collegamen
 - La divisione è realizzata dentro la pagina: alcuni siti possono avere layout incompatibili.
 - Il cambio completo di documento può interrompere brevemente la visualizzazione.
 - Su Arc è stato segnalato un avvio intermittente, non riprodotto nei test automatici.
-- La mappa mostra al massimo 260 nodi.
+- La mappa raccoglie al massimo 3000 pagine e ne mostra 12 per ramo; lo schema completo si ferma ai livelli che restano leggibili.
+- Le aree riservate non vengono esplorate: ne compaiono solo i collegamenti presenti nella pagina aperta.
+- Sui siti che costruiscono le pagine con JavaScript la mappa parte dalla pagina aperta e dalla sitemap, e cresce navigando.
+- I siti senza menu, briciole e sitemap danno una mappa povera.
 
-Correzioni e verifiche della versione 4.1.5 sono nel [changelog](CHANGELOG.md).
+Novità e verifiche della versione 4.2.1 sono nel [changelog](CHANGELOG.md).
 
 ## Ricerca
 

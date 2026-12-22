@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Web Node — Informativa sulla privacy</title>
-  <meta name="description" content="Come Web Node elabora localmente i collegamenti delle pagine e conserva temporaneamente le impostazioni del pannello.">
+  <meta name="description" content="Come Web Node costruisce la mappa di un sito nel browser e conserva temporaneamente la mappa e le impostazioni del pannello.">
   <style>
     :root {
       --bg: #1b1a19;
@@ -145,7 +145,7 @@
 
   <section id="it" lang="it" aria-labelledby="title-it">
     <h1 id="title-it">Informativa sulla privacy</h1>
-    <p class="date">Ultimo aggiornamento: 13 novembre 2026</p>
+    <p class="date">Ultimo aggiornamento: 22 dicembre 2026</p>
 
     <p class="lead">
       Web Node elabora i collegamenti delle pagine localmente nel browser
@@ -165,18 +165,27 @@
     <h2>Quali informazioni elabora</h2>
     <p>
       Dopo che l’utente preme l’icona di Web Node, l’estensione legge
-      l’URL e il titolo della pagina aperta, i collegamenti interni
-      alla stessa origine e le relative etichette testuali.
-      Queste informazioni possono contenere dati personali, a seconda
+      l’URL e il titolo della pagina aperta, i menu, il percorso di
+      navigazione, i collegamenti interni al sito e le relative
+      etichette testuali. Queste informazioni possono contenere dati personali, a seconda
       della pagina visitata.
+    </p>
+    <p>
+      Per completare la mappa, l’estensione legge dallo stesso sito
+      i file <code>robots.txt</code> e <code>sitemap.xml</code>, la
+      home e un numero limitato di pagine di sezione. Altre pagine
+      vengono lette quando l’utente sosta sul nodo corrispondente.
+      Le richieste partono dal browser verso il sito visitato, senza
+      cookie: le pagine riservate a chi ha effettuato l’accesso non
+      vengono lette in questo modo. Le pagine che il sito esclude
+      nel file <code>robots.txt</code> non vengono richieste.
     </p>
     <p>
       L’elaborazione serve esclusivamente a costruire, visualizzare,
       aggiornare e rendere navigabile la mappa. Mentre il pannello
-      è aperto, i collegamenti vengono riletti periodicamente.
-      I dati necessari alla mappa rimangono nella memoria di
-      esecuzione della pagina e non vengono inviati allo sviluppatore
-      o a servizi di analisi.
+      è aperto, i collegamenti vengono riletti quando la pagina
+      cambia. I dati non vengono inviati allo sviluppatore o a
+      servizi di analisi.
     </p>
     <p>
       L’estensione gestisce inoltre i comandi impartiti attraverso
@@ -189,23 +198,22 @@
     <p>
       Web Node utilizza <code>chrome.storage.session</code> per
       conservare temporaneamente posizione, dimensione, modalità
-      e lato del pannello, associati all’identificativo della scheda.
-      Queste impostazioni permettono di ripristinare l’interfaccia
-      durante la navigazione.
+      e lato del pannello, insieme alla mappa del sito: indirizzi e
+      nomi delle pagine e loro posizione nella struttura. I dati
+      sono associati all’identificativo della scheda e permettono
+      di ritrovare la stessa mappa durante la navigazione.
     </p>
     <p>
-      In questa memoria non vengono salvati contenuti delle pagine,
-      titoli, elenchi di collegamenti o una cronologia delle pagine
-      visitate. Non viene utilizzato <code>chrome.storage.sync</code>.
+      In questa memoria non vengono salvati i testi delle pagine
+      o una cronologia delle pagine visitate. Non viene utilizzato <code>chrome.storage.sync</code>.
     </p>
 
     <h2>Durata e cancellazione</h2>
     <p>
-      Le impostazioni del pannello vengono eliminate alla chiusura
-      del pannello o della scheda. La memoria di sessione viene
-      inoltre cancellata al termine della sessione del browser.
-      I dati temporanei della mappa non vengono archiviati
-      dall’estensione.
+      La mappa e le impostazioni del pannello vengono eliminate
+      alla chiusura del pannello o della scheda. La memoria di
+      sessione viene inoltre cancellata al termine della sessione
+      del browser.
     </p>
     <p>
       Chiudendo il pannello si interrompe l’aggiornamento della mappa.
@@ -229,8 +237,8 @@
         mostrare la mappa e ripristinare il pannello.
       </li>
       <li>
-        <code>storage</code>: consente di conservare lo stato
-        temporaneo del pannello descritto in questa informativa.
+        <code>storage</code>: consente di conservare la mappa e lo
+        stato temporaneo del pannello descritti in questa informativa.
       </li>
     </ul>
     <p>
@@ -246,6 +254,12 @@
       pubblicità, strumenti di tracciamento, profilazione,
       cookie propri o codice eseguibile caricato da remoto.
       Non richiede un account.
+    </p>
+    <p>
+      Per costruire la mappa il browser richiede alcune pagine al
+      sito visitato, che riceve i dati tecnici di una normale
+      visita, come l’indirizzo IP, ma non i cookie dell’utente.
+      Non vengono contattati altri siti.
     </p>
     <p>
       Quando l’utente apre un collegamento dalla mappa, il browser
@@ -300,7 +314,7 @@
 
   <section id="en" lang="en" class="lang" aria-labelledby="title-en">
     <h1 id="title-en">Privacy policy</h1>
-    <p class="date">Last updated: 13 November 2026</p>
+    <p class="date">Last updated: 22 December 2026</p>
 
     <p class="lead">
       Web Node processes page links locally in your browser to
@@ -319,15 +333,25 @@
     <h2>Information processed</h2>
     <p>
       After you click the Web Node icon, the extension reads
-      the current page URL and title, links within the same
-      origin and their text labels. Depending on the page,
+      the current page URL and title, menus, breadcrumbs, links
+      within the site and their text labels. Depending on the page,
       this information may contain personal data.
     </p>
     <p>
+      To complete the map, the extension reads the
+      <code>robots.txt</code> and <code>sitemap.xml</code> files,
+      the home page and a limited number of section pages from the
+      same site. Further pages are read when you rest the pointer
+      on the corresponding node. Requests go from your browser to
+      the site you are visiting, without cookies: pages that
+      require you to be signed in are not read this way. Pages
+      excluded by the site’s <code>robots.txt</code> file are not
+      requested.
+    </p>
+    <p>
       This information is used solely to build, display, update
-      and navigate the map. Links are read periodically while
-      the panel is open. Information needed for the map remains
-      in the page’s runtime memory and is not sent to the
+      and navigate the map. While the panel is open, links are
+      read again when the page changes. Data is not sent to the
       developer or analytics services.
     </p>
     <p>
@@ -341,22 +365,22 @@
     <p>
       Web Node uses <code>chrome.storage.session</code> to
       temporarily store the panel’s position, size, display
-      mode and side, associated with the tab identifier.
-      These settings allow the interface to be restored
-      during navigation.
+      mode and side, together with the site map: page addresses,
+      page names and their place in the structure. This data is
+      associated with the tab identifier and keeps the same map
+      available during navigation.
     </p>
     <p>
-      Page contents, titles, link lists and browsing history
-      are not saved in this storage.
+      Page text and browsing history are not saved in this
+      storage.
       <code>chrome.storage.sync</code> is not used.
     </p>
 
     <h2>Retention and deletion</h2>
     <p>
-      Panel settings are removed when the panel or tab is
-      closed. Session storage is also cleared when the browser
-      session ends. Temporary map data is not archived by
-      the extension.
+      The map and the panel settings are removed when the panel
+      or tab is closed. Session storage is also cleared when the
+      browser session ends.
     </p>
     <p>
       Closing the panel stops map updates. You can disable
@@ -380,8 +404,8 @@
         the panel.
       </li>
       <li>
-        <code>storage</code>: stores the temporary panel
-        settings described in this policy.
+        <code>storage</code>: stores the map and the temporary
+        panel settings described in this policy.
       </li>
     </ul>
     <p>
@@ -396,6 +420,12 @@
       It includes no advertising, tracking tools, profiling,
       cookies of its own or remotely loaded executable code.
       No account is required.
+    </p>
+    <p>
+      To build the map, your browser requests some pages from the
+      site you are visiting. The site receives the technical data
+      of a normal visit, such as your IP address, but not your
+      cookies. No other sites are contacted.
     </p>
     <p>
       When you follow a link from the map, your browser
