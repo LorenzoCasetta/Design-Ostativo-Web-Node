@@ -10,7 +10,7 @@ Web Node disegna la struttura di un sito come una mappa a nodi navigabile: ogni 
 
 ## Versione corrente
 
-[Web Node 4](Versione%204/) è un’estensione per browser Chromium, disponibile sul [Chrome Web Store](https://chromewebstore.google.com/detail/ahpmeicancomhnllfegpkbgchpmhnaeg) per Chrome e per i browser basati su Chromium, come Arc e Brave. Si apre dall’icona del browser sul sito che si sta visitando e ne disegna la struttura in una finestra sopra la pagina.
+[Web Node 4](Versione%204/) è un’estensione per browser Chromium, disponibile sul [Chrome Web Store](https://chromewebstore.google.com/detail/ahpmeicancomhnllfegpkbgchpmhnaeg) per Chrome e per i browser basati su Chromium, come Arc e Brave. Esiste anche per [Firefox e Zen](https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node/raw/main/Versione%204/Web_Node_Firefox_4.2.2.zip). Si apre dall’icona del browser sul sito che si sta visitando e ne disegna la struttura in una finestra sopra la pagina.
 
 - La mappa resta la stessa di pagina in pagina e segna dove ci si trova.
 - Le sezioni e i nomi sono quelli dei menu del sito; la ricerca copre tutte le pagine trovate.
@@ -24,7 +24,7 @@ Web Node disegna la struttura di un sito come una mappa a nodi navigabile: ogni 
 
 | Versione | Che cos’è | Novità principali |
 | --- | --- | --- |
-| [Versione 4](Versione%204/) | Estensione Chromium 4.2.2, attuale · [Chrome Web Store](https://chromewebstore.google.com/detail/ahpmeicancomhnllfegpkbgchpmhnaeg) · [zip](https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node/raw/main/Versione%204/Web_Node_4.2.2.zip) | Mappa dell’intero sito con «sei qui»; finestra dentro la pagina, spostabile e ridimensionabile; divisione rifatta |
+| [Versione 4](Versione%204/) | Estensione per Chromium e Firefox 4.2.2, attuale · [Chrome Web Store](https://chromewebstore.google.com/detail/ahpmeicancomhnllfegpkbgchpmhnaeg) · [zip](https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node/raw/main/Versione%204/Web_Node_4.2.2.zip) · [zip per Firefox](https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node/raw/main/Versione%204/Web_Node_Firefox_4.2.2.zip) | Mappa dell’intero sito con «sei qui»; finestra dentro la pagina, spostabile e ridimensionabile; divisione rifatta |
 | [Versione 3](Versione%203/) | Prima estensione Chromium, 3.0.0 · [scarica](https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node/raw/main/Versione%203/Web_Node_3.0.0.zip) | La mappa nasce dai collegamenti della pagina aperta; zoom |
 | [Versione 2](Versione%202/) | Prototipo web, prima versione funzionante online · [apri](https://lorenzocasetta.github.io/Design-Ostativo-Web-Node/) | Livelli concentrici, etichette vicine ai nodi, motore separato dai dati |
 | [Versione 1](Versione%201/) | Prototipo originale, funzionante solo offline | Mappa di inps.it con ricerca, schema completo e vista affiancata |

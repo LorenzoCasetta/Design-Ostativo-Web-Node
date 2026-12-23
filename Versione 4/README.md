@@ -1,6 +1,6 @@
 # Web Node 4
 
-Un navigatore per orientarsi nei siti web. Estensione per browser Chromium, versione 4.2.2.
+Un navigatore per orientarsi nei siti web. Estensione per browser Chromium e per Firefox, versione 4.2.2.
 
 Web Node disegna come mappa a nodi la struttura di un sito: al centro la home, attorno le sezioni, dentro ogni sezione le sue pagine. La mappa resta la stessa mentre si naviga e segna sempre il punto in cui ci si trova.
 
@@ -40,6 +40,18 @@ In alternativa, installazione manuale:
 
 Se è già installata una copia caricata a mano, rimuoverla prima di installare quella del Chrome Web Store, per non averne due.
 
+### Firefox e Zen
+
+Serve Firefox 153 o successivo, oppure un browser basato su quella versione, come Zen.
+
+1. Scaricare [Web_Node_Firefox_4.2.2.zip](https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node/raw/main/Versione%204/Web_Node_Firefox_4.2.2.zip).
+2. Aprire `about:debugging`, scegliere «Questo Firefox» e poi «Carica componente aggiuntivo temporaneo».
+3. Selezionare lo zip. L’estensione resta installata fino alla chiusura del browser.
+
+Al primo clic su ogni sito Firefox chiede il permesso per quel sito: senza, la mappa si chiude quando si cambia pagina.
+
+Il pacchetto unisce i file di questa cartella, esclusi `popup.html` e `launch.js`, a quelli della cartella `firefox`, che contiene il manifest e ciò che Firefox gestisce in modo diverso.
+
 ## Comandi
 
 - Cerchio: chiude Web Node.
@@ -56,11 +68,11 @@ Se è già installata una copia caricata a mano, rimuoverla prima di installare 
 
 ## Privacy
 
-L’estensione usa i permessi `activeTab`, `scripting` e `storage`. La mappa è costruita nel browser. Le pagine lette per completarla sono richieste al solo sito visitato, senza cookie e rispettando il suo `robots.txt`. Mappa e stato della finestra restano in memoria fino alla chiusura di Web Node o della scheda. Nessun dato viene inviato allo sviluppatore o a servizi di analisi. Dettagli nell’[informativa sulla privacy](https://lorenzocasetta.github.io/Design-Ostativo-Web-Node/privacy.html).
+L’estensione usa i permessi `activeTab`, `scripting` e `storage`; su Firefox chiede anche l’accesso al sito aperto, un sito per volta. La mappa è costruita nel browser. Le pagine lette per completarla sono richieste al solo sito visitato, senza cookie e rispettando il suo `robots.txt`. Mappa e stato della finestra restano in memoria fino alla chiusura di Web Node o della scheda. Nessun dato viene inviato allo sviluppatore o a servizi di analisi. Dettagli nell’[informativa sulla privacy](https://lorenzocasetta.github.io/Design-Ostativo-Web-Node/privacy.html).
 
 ## Compatibilità e limiti noti
 
-- Richiede Chromium 116 o successivo.
+- Richiede Chromium 116 o Firefox 153, o versioni successive.
 - Le pagine interne del browser non sono supportate.
 - Cambiando origine può essere necessario premere di nuovo l’icona per concedere l’accesso.
 - La divisione è realizzata dentro la pagina: alcuni siti possono avere layout incompatibili.

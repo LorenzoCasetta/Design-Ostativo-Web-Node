@@ -12,6 +12,7 @@ La mappa rappresenta il sito e non più i soli collegamenti della pagina aperta.
 - **Rami a richiesta.** Sostando su un nodo si apre il suo ramo; se la pagina non è ancora stata letta, viene letta in quel momento.
 - **Ricerca su tutte le pagine.** Trova anche le pagine non disegnate, più parole insieme, singolari e plurali. Invio apre il risultato.
 - **Uso da tastiera** di mappa e ricerca.
+- **Versione per Firefox e Zen**, con permesso chiesto sito per sito.
 - **Siti a documento unico.** Gli indirizzi come `#progetti/nome` sono riconosciuti come pagine.
 
 ### Modificato
@@ -36,6 +37,7 @@ La mappa rappresenta il sito e non più i soli collegamenti della pagina aperta.
 
 - Estensione caricata in Chrome 159 con i permessi pubblicati, avviata dall’icona, su sei siti di prova: portale pubblico con menu a più livelli, sito WordPress con indirizzi piatti, pagina unica con ancore, sito a documento unico con cursore proprio, applicazione a pagina singola, vecchio sito con indirizzi a parametri e codifica ISO-8859-1.
 - Mappa, rami, ricerca e schema completo su inps.it: 1506 pagine in 11 sezioni.
+- Versione per Firefox provata in Firefox 162 sul portale pubblico e sul sito a documento unico, con permesso accettato e rifiutato.
 - Uso casuale continuato, navigazione avanti e indietro, chiusura e riapertura, divisione della pagina, finestra piccola.
 
 ## 4.1.5 (10 novembre 2026)
