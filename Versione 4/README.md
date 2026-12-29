@@ -44,9 +44,7 @@ Se è già installata una copia caricata a mano, rimuoverla prima di installare 
 
 Serve Firefox 153 o successivo, oppure un browser basato su quella versione, come Zen.
 
-1. Scaricare [Web_Node_Firefox_4.2.2.zip](https://github.com/LorenzoCasetta/Design-Ostativo-Web-Node/raw/main/Versione%204/Web_Node_Firefox_4.2.2.zip).
-2. Aprire `about:debugging`, scegliere «Questo Firefox» e poi «Carica componente aggiuntivo temporaneo».
-3. Selezionare lo zip. L’estensione resta installata fino alla chiusura del browser.
+Dal [catalogo di Firefox](https://addons.mozilla.org/firefox/addon/web-node/): premere «Aggiungi a Firefox». Gli aggiornamenti arrivano in automatico.
 
 Al primo clic su ogni sito Firefox chiede il permesso per quel sito: senza, la mappa si chiude quando si cambia pagina.
 
