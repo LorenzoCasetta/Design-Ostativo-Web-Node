@@ -493,8 +493,8 @@
       update(tree, hereId) {
         const moved = here && hereId !== here.id, idle = mode === "branch" && focus === here;
         load(tree, hereId);
-        // Aperta la pagina cercata senza ricaricare il sito, la ricerca ha finito.
-        if (moved && mode === "search") { $("vq").value = ""; matches = []; picked = 0; mode = "branch"; focus = here; }
+        // Cambiata la pagina senza ricaricare il sito, la ricerca ha finito, anche se non aveva trovato niente.
+        if (moved && query()) { $("vq").value = ""; matches = []; picked = 0; mode = "branch"; focus = here; }
         else if (mode === "branch" && (moved || idle)) focus = here;
         redraw();
       },
@@ -502,6 +502,7 @@
       // Un nodo raggiunto da tastiera si comporta come un nodo indicato.
       focus(el) { const n = el?._n; if (!n || !el.matches(":focus-visible")) return; over = n; style(); say(); if (mode === "branch" && n.more !== true) visit(n); },
       blur() { point(null); },
+      clear() { if ($("vq").value) clearSearch(); },
       stop() { alive = false; off.abort(); clearTimeout(intent); clearTimeout(reading); }
     };
   }

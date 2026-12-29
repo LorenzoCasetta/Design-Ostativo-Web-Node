@@ -219,6 +219,9 @@
     if (!$("closeprompt").hidden) close(); else showPrompt(true);
   }, { capture: true, signal });
   window.addEventListener("resize", fit, { signal });
+  // Con «indietro» il browser può riproporre la pagina com'era, finestra compresa:
+  // la ricerca si svuota quando si lascia la pagina, così non ricompare.
+  window.addEventListener("pagehide", () => engine?.clear(), { signal });
 
   window.__webNode = { host, getState: state, focus: () => showPrompt(false), setMode, close, destroy: () => close(false) };
   try {

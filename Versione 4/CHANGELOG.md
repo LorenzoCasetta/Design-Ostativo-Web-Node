@@ -1,5 +1,15 @@
 # Changelog di Web Node 4
 
+## 4.2.3 (29 dicembre 2026)
+
+### Corretto
+
+- Tornando indietro con il browser, nella finestra restava il testo della ricerca precedente. Ora la ricerca si svuota quando si lascia la pagina.
+
+### Verifiche
+
+- Difetto riprodotto in Chrome 159 con la 4.2.2 e assente con la 4.2.3, sulla pagina che il browser ripropone dalla memoria.
+
 ## 4.2.2 (22 dicembre 2026)
 
 La mappa rappresenta il sito e non più i soli collegamenti della pagina aperta. Grafica e permessi sono invariati.
